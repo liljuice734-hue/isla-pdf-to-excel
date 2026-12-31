@@ -19,6 +19,8 @@ A reader for PDF invoices, checks on the amounts, a review page, an Excel file, 
 
 The tests found one mistake, now fixed: the Excel file crashed when a value had been confirmed.
 
+While recording the demo, the date boxes showed the month first beside a note that said "day first". Dates are now also written in words, such as 3 December 2026.
+
 ## Not tested
 
 Real suppliers' invoices. This matters most: real layouts differ more than the samples do. The limits are in the README.

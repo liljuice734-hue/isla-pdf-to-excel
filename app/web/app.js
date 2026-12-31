@@ -97,7 +97,12 @@ function draw() {
   const box = (k) => {
     const input = make("input", { id: "f-" + k, value: i.fields[k], type: ["date", "due"].includes(k) ? "date" : "text", maxLength: 300, oninput: (e) => { i.fields[k] = e.target.value; changed(i, k); }, onfocus: () => spot(k, true) });
     if (MONEY.includes(k)) input.inputMode = "decimal";
-    const d = make("div", { className: "box" + (MONEY.includes(k) ? " n" : "") }, make("label", { htmlFor: "f-" + k, textContent: NAMES[k] }), input, about()); d.dataset.place = k; return d;
+    const d = make("div", { className: "box" + (MONEY.includes(k) ? " n" : "") }, make("label", { htmlFor: "f-" + k, textContent: NAMES[k] }), input, about()); d.dataset.place = k;
+    if (input.type === "date") { // the box follows the computer's own format, so the date is also written in words
+      const words = make("p", { className: "words", id: "w-" + k }), write = () => { words.textContent = input.value ? new Date(input.value + "T12:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) : ""; };
+      input.setAttribute("aria-describedby", words.id); input.addEventListener("input", write); write(); input.after(words);
+    }
+    return d;
   };
   const alone = (k) => { const d = make("div", { className: "box" }, about()); d.dataset.place = k; return d; };
   const lines = i.lines.map((l, n) => {

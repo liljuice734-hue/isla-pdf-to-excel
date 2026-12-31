@@ -54,6 +54,12 @@ def day(text: str) -> tuple[date, str] | None:
     if y < 100:
         y, doubt = y + 2000, doubt or f"“{text}” has a short year"
     try:
-        return date(y, mo, d), doubt
+        found = date(y, mo, d)
     except ValueError:
         return None
+    return found, f"{doubt}: {in_words(found)}" if doubt else ""
+
+
+def in_words(d: date) -> str:
+    """3 December 2026. A date box may show the month first, so this is what a person should check."""
+    return f"{d.day} {d:%B %Y}"

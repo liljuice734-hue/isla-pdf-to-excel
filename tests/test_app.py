@@ -78,7 +78,7 @@ def test_values_below_their_labels_and_unclear_dates(samples):
     two = samples["invoices"][1]
     f = two["fields"]
     assert (f["supplier"], f["number"], f["date"], f["due"], f["total"], f["currency"]) == ("Kafue Bend Lodge", "KBL/2026/118", "2026-12-03", "2026-12-17", "14980.00", "ZMW")
-    assert list(two["problems"]) == ["date"] and "day first" in two["problems"]["date"]
+    assert list(two["problems"]) == ["date"] and two["problems"]["date"] == "“03/12/2026” was read with the day first: 3 December 2026"
     assert [x["quantity"] for x in two["lines"]] == ["2", "6", "24"]
 
 

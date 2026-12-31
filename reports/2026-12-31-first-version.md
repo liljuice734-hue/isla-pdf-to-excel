@@ -1,6 +1,6 @@
 # Isla PDF to Excel: first version
 
-31 December 2026. On this PC only. Not on GitHub or the website.
+31 December 2026. On GitHub. Not on the website.
 
 The name was changed from PDF Invoice to Excel to Isla PDF to Excel on the same day. All tests were run again and passed.
 

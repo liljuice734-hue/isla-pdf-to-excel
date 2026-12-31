@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Isla PDF to Excel</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="/" class="name"><img src="icon.svg" alt="" width="30" height="30">Isla PDF to Excel</a><p>Files stay on this computer.</p></header>
+<main>
+  <section id="start">
+    <h1>Turn PDF invoices into <mark>one Excel file</mark></h1>
+    <p>Each value is read from the page and checked. Anything unclear is marked, and you decide.</p>
+    <label class="drop" id="drop"><input type="file" id="files" accept="application/pdf,.pdf" multiple><strong>Choose PDF invoices</strong><span>or drop them here, up to 20 at a time</span></label>
+    <p><button type="button" class="quiet" id="samples">Try it with 5 invented invoices</button></p>
+    <p id="start-status" role="status"></p>
+  </section>
+  <section id="work" hidden>
+    <aside><h2>Files</h2><ul id="list"></ul><div class="finish"><p id="left" role="status"></p><button type="button" id="excel">Download Excel</button><button type="button" class="link" id="again">Start again</button></div></aside>
+    <div class="paper" id="paper" tabindex="0" aria-label="The invoice page"></div>
+    <form id="form" autocomplete="off"></form>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
